@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXTRAORDINARY PEOPLE – A podcast by 3F</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #0b1029; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+    .page { max-width: 1776px; margin: 0 auto; padding: 0; position: relative; }
+    .artwork-wrap { position: relative; width: 100%; background: #0b1029; }
+    .artwork { display: block; width: 100%; height: auto; user-select: none; }
+    .hotspot { position: absolute; transform: translate(-50%, -50%); width: 8.2%; height: 5.4%; border: 0; border-radius: 999px; background: rgba(255,255,255,0.01); cursor: pointer; z-index: 3; }
+    .hotspot:hover, .hotspot:focus { outline: 3px solid rgba(255,255,255,.75); background: rgba(255,255,255,.12); }
+    .player { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 16px; align-items: center; padding: 14px 18px; background: rgba(8, 13, 38, .95); border-top: 1px solid rgba(255,255,255,.18); box-shadow: 0 -16px 40px rgba(0,0,0,.35); backdrop-filter: blur(8px); }
+    .track-title { margin: 0; font-weight: 800; font-size: 16px; }
+    .track-note { margin: 4px 0 0; color: rgba(255,255,255,.72); font-size: 13px; }
+    audio { width: 100%; height: 40px; }
+    .fallback { max-width: 1100px; margin: 0 auto; padding: 28px 18px 110px; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.45; }
+    .episode-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .episode-list button { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; font-weight: 700; }
+    .episode-list button:hover { background: rgba(255,255,255,.18); }
+    @media (max-width: 900px) { .player { grid-template-columns: 1fr; } .episode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hotspot { height: 6.8%; width: 9.5%; } }
+    @media (max-width: 520px) { .episode-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="artwork-wrap">
+      <img class="artwork" src="cover_timeline.png" alt="EXTRAORDINARY PEOPLE. A podcast by 3F. A.S. 2025/2026. Timeline with ten historical figures.">
+      <button class="hotspot" style="left:5.6%; top:93.8%;" aria-label="Play 1903 – Marie Curie" onclick="playEpisode(&quot;marie_curie.mp3&quot;, &quot;1903 – Marie Curie&quot;)"></button>
+<button class="hotspot" style="left:15.7%; top:93.8%;" aria-label="Play 1918 – Emmeline Pankhurst" onclick="playEpisode(&quot;emmeline_pankhurst.mp3&quot;, &quot;1918 – Emmeline Pankhurst&quot;)"></button>
+<button class="hotspot" style="left:25.6%; top:93.8%;" aria-label="Play 1930 – Gandhi" onclick="playEpisode(&quot;gandhi.mp3&quot;, &quot;1930 – Gandhi&quot;)"></button>
+<button class="hotspot" style="left:35.5%; top:93.8%;" aria-label="Play 1953 – Katherine Johnson" onclick="playEpisode(&quot;katherine_johnson.mp3&quot;, &quot;1953 – Katherine Johnson&quot;)"></button>
+<button class="hotspot" style="left:45.6%; top:93.8%;" aria-label="Play 1955 – Rosa Parks" onclick="playEpisode(&quot;rosa_parks.mp3&quot;, &quot;1955 – Rosa Parks&quot;)"></button>
+<button class="hotspot" style="left:55.6%; top:93.8%;" aria-label="Play 1963 – Martin Luther King Jr." onclick="playEpisode(&quot;martin_luther_king.mp3&quot;, &quot;1963 – Martin Luther King Jr.&quot;)"></button>
+<button class="hotspot" style="left:65.5%; top:93.8%;" aria-label="Play 1976 – Tina Anselmi" onclick="playEpisode(&quot;tina_anselmi.mp3&quot;, &quot;1976 – Tina Anselmi&quot;)"></button>
+<button class="hotspot" style="left:75.5%; top:93.8%;" aria-label="Play 1978 – Sandro Pertini" onclick="playEpisode(&quot;sandro_pertini.mp3&quot;, &quot;1978 – Sandro Pertini&quot;)"></button>
+<button class="hotspot" style="left:85.3%; top:93.8%;" aria-label="Play 1994 – Nelson Mandela" onclick="playEpisode(&quot;nelson_mandela.mp3&quot;, &quot;1994 – Nelson Mandela&quot;)"></button>
+<button class="hotspot" style="left:94.5%; top:93.8%;" aria-label="Play 2014 – Malala Yousafzai" onclick="playEpisode(&quot;malala_yousafzai.mp3&quot;, &quot;2014 – Malala Yousafzai&quot;)"></button>
+    </section>
+    <section class="player">
+      <div>
+        <p class="track-title" id="trackTitle">Select an episode</p>
+        <p class="track-note" id="trackNote">Click on a PLAY button in the timeline. The audio will start here without opening another page.</p>
+      </div>
+      <audio id="audioPlayer" controls preload="metadata"></audio>
+    </section>
+    <section class="fallback">
+      <strong>Episode buttons</strong>
+      <div class="episode-list"><button onclick="playEpisode(&quot;marie_curie.mp3&quot;, &quot;1903 – Marie Curie&quot;)">1903 – Marie Curie</button>
+<button onclick="playEpisode(&quot;emmeline_pankhurst.mp3&quot;, &quot;1918 – Emmeline Pankhurst&quot;)">1918 – Emmeline Pankhurst</button>
+<button onclick="playEpisode(&quot;gandhi.mp3&quot;, &quot;1930 – Gandhi&quot;)">1930 – Gandhi</button>
+<button onclick="playEpisode(&quot;katherine_johnson.mp3&quot;, &quot;1953 – Katherine Johnson&quot;)">1953 – Katherine Johnson</button>
+<button onclick="playEpisode(&quot;rosa_parks.mp3&quot;, &quot;1955 – Rosa Parks&quot;)">1955 – Rosa Parks</button>
+<button onclick="playEpisode(&quot;martin_luther_king.mp3&quot;, &quot;1963 – Martin Luther King Jr.&quot;)">1963 – Martin Luther King Jr.</button>
+<button onclick="playEpisode(&quot;tina_anselmi.mp3&quot;, &quot;1976 – Tina Anselmi&quot;)">1976 – Tina Anselmi</button>
+<button onclick="playEpisode(&quot;sandro_pertini.mp3&quot;, &quot;1978 – Sandro Pertini&quot;)">1978 – Sandro Pertini</button>
+<button onclick="playEpisode(&quot;nelson_mandela.mp3&quot;, &quot;1994 – Nelson Mandela&quot;)">1994 – Nelson Mandela</button>
+<button onclick="playEpisode(&quot;malala_yousafzai.mp3&quot;, &quot;2014 – Malala Yousafzai&quot;)">2014 – Malala Yousafzai</button></div>
+    </section>
+  </main>
+  <script>
+    function playEpisode(file, title) {
+      const player = document.getElementById("audioPlayer");
+      document.getElementById("trackTitle").textContent = title;
+      document.getElementById("trackNote").textContent = "Now playing";
+      player.src = file;
+      player.play().catch(() => {
+        document.getElementById("trackNote").textContent = "Press play on the audio bar to start.";
+      });
+    }
+  </script>
+</body>
+</html>
